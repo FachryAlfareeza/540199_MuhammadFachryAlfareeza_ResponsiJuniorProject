@@ -10,6 +10,7 @@ namespace Responsi
         {
             InitializeComponent();
             // Saat responsi cukup lewat Properties -> Image pada PictureBox.
+            pbLogo.Image = new Bitmap(typeof(Form1).Assembly.GetManifestResourceStream("logo.png")!);
         }
 
         private void Form1_Load(object sender, EventArgs e)
