@@ -7,7 +7,7 @@ namespace Responsi
     {
         // Samakan port, password, dan nama database dengan pgAdmin.
         private static string cs = "Host=localhost;Port=5432;Username=postgres;" +
-                                   "Password=informatika;Database=responsi";
+                                   "Password=informatika;Database=reponsi-eja";
 
         public static DataTable Get(string sql, params (string k, object v)[] ps)
         {
