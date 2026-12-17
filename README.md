@@ -1,33 +1,56 @@
-# Latihan Responsi 2 Junior Project
+# Responsi 2 Junior Project
 
-Proyek latihan: **Developer Team Performance Tracker**, tema responsi 12 Desember 2025 yang direkonstruksi dari repo kakak tingkat.
-C# Windows Forms (.NET 8) + PostgreSQL + Npgsql.
+**Developer Team Performance Tracker**: aplikasi desktop untuk mencatat developer di setiap proyek, lalu menghitung skor kinerja dan gajinya.
 
-> **Ini bahan belajar, dibuat dengan bantuan AI.** Responsi melarang AI untuk kode dan UI, jadi jangan dikumpulkan atau disalin saat ujian. Pakai sebagai pembanding setelah membuatnya sendiri.
+Dibuat dengan C# Windows Forms (.NET 8), PostgreSQL, dan Npgsql. Kode dibuat dengan bantuan AI (Claude).
 
 ![Tampilan aplikasi](docs/tampilan.png)
 
-## Menjalankan
+## Fitur
 
-1. Di pgAdmin, buat database `responsi`.
-2. Klik database itu, buka Query Tool, lalu jalankan [`database/schema.sql`](database/schema.sql).
-3. Samakan port dan password di [`Responsi/Db.cs`](Responsi/Db.cs) dengan pgAdmin. Bawaannya port `5432`, password `informatika`.
-4. Buka `Responsi.sln` di Visual Studio, tekan F5.
+- Tambah, ubah, hapus, dan lihat data developer.
+- Skor dan gaji dihitung otomatis sesuai status kontrak, lalu ditampilkan di tabel.
+- Input kosong, bukan angka, atau negatif ditolak dengan pesan kesalahan.
+- Insert dan update ditolak jika total gaji satu proyek melebihi budget.
 
-[`database/test.sql`](database/test.sql) mengecek fungsi satu per satu. Jalankan di database yang masih baru.
+## Cara menjalankan
 
-## Bagian worksheet dan kodenya
+1. Buat database `responsi` di pgAdmin.
+2. Buka Query Tool pada database itu, lalu jalankan [`database/schema.sql`](database/schema.sql).
+3. Sesuaikan port dan password di [`Responsi/Db.cs`](Responsi/Db.cs) dengan PostgreSQL di komputer Anda.
+4. Buka `Responsi.sln` di Visual Studio, lalu tekan F5.
 
-| Worksheet | Lihat |
+## Struktur kode
+
+| File | Isi |
 |---|---|
-| **Wajib:** Tampilan | gambar di atas |
-| **Wajib:** Enkapsulasi dan inheritance | [`Developer.cs`](Responsi/Developer.cs): field private + property, `FullTime : Developer` |
-| **Wajib:** ERD | pgAdmin → klik kanan database → ERD For Database |
-| **Wajib:** Kode CRUD | [`Form1.cs`](Responsi/Form1.cs): `btnInsert_Click`, `btnUpdate_Click`, `btnDelete_Click`, `LoadData` |
-| **Opsional:** Polimorfisme dan abstraksi | [`Developer.cs`](Responsi/Developer.cs): `abstract class`, `override HitungSkor` / `HitungGaji` |
-| **Opsional:** Fungsi Postgres | [`schema.sql`](database/schema.sql): `dev_insert`, `dev_update`, `dev_delete`, `dev_select` |
+| [`Developer.cs`](Responsi/Developer.cs) | Kelas `Developer`, `FullTime`, dan `Freelance` |
+| [`Form1.cs`](Responsi/Form1.cs) | Logika form dan CRUD |
+| [`Db.cs`](Responsi/Db.cs) | Koneksi dan query ke PostgreSQL |
+| [`schema.sql`](database/schema.sql) | Tabel, data awal, dan fungsi PostgreSQL |
+| [`test.sql`](database/test.sql) | Uji fungsi, untuk database yang masih baru |
+
+## Konsep OOP
+
+| Konsep | Penerapan |
+|---|---|
+| Enkapsulasi | Field `_nama`, `_fitur`, `_bug` bersifat private dan diakses lewat property yang memvalidasi nilainya |
+| Inheritance | `FullTime` dan `Freelance` mewarisi `Developer` |
+| Abstraksi | `Developer` adalah abstract class dengan method `HitungSkor()` dan `HitungGaji()` |
+| Polimorfisme | Setiap turunan meng-override kedua method itu dengan rumusnya sendiri |
+
+## Rumus
+
+| Status | Skor (minimum 0) | Gaji (Rp) |
+|---|---|---|
+| Full Time | 10 × fitur − 5 × bug | 5.000.000 + skor × 20.000 |
+| Freelance | 100 × (1 − 2 × bug / (3 × fitur)) | fitur × tarif |
+
+Tarif Freelance per fitur: 500.000 untuk skor ≥ 80, 400.000 untuk skor ≥ 50, dan 250.000 untuk skor di bawah 50. Jika fitur 0, skor dan gajinya 0.
 
 ## ERD
+
+Satu proyek memiliki banyak developer.
 
 ```mermaid
 erDiagram
@@ -48,18 +71,4 @@ erDiagram
     }
 ```
 
-## Rumus
-
-| Status | Skor | Gaji |
-|---|---|---|
-| Full Time | 10 × fitur − 5 × bug, minimum 0 | 5.000.000 + skor × 20.000 |
-| Freelance | 100 × (1 − 2 × bug / (3 × fitur)), minimum 0 | per fitur: skor ≥ 80 → 500.000; 50–79 → 400.000; < 50 → 250.000 |
-
-Insert dan update ditolak kalau total gaji satu proyek melebihi budget.
-
-| Uji | Skor | Gaji |
-|---|---|---|
-| Full Time, 9 fitur, 1 bug | 85 | 6.700.000 |
-| Freelance, 8 fitur, 2 bug | 83,33 | 4.000.000 |
-| Freelance, 3 fitur, 0 bug | 100 | 1.500.000 |
-| Freelance, 0 fitur, 4 bug | 0 | 0 |
+Fungsi PostgreSQL: `dev_insert`, `dev_update`, `dev_delete`, `dev_select`, dan `proyek_select`.

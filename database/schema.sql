@@ -16,9 +16,11 @@ create table developer (
   jumlah_bug int not null);
 
 insert into proyek(nama_proyek,client,budget) values
-  ('Web Company Profile','CV Maju Jaya',20000000),
-  ('Sistem Parkir QR','Dinas Perhubungan',35000000),
-  ('IoT Agriculture App','PT Tani Digital',50000000);
+  ('Web Company Profile','CV Sejahtera',8000000),
+  ('Sistem Parkir QR','Dinas Perhubungan',15000000),
+  ('IoT Agriculture App','Tani Maju Indonesia',25000000),
+  ('E-Commerce Startup','PT Maju Mundur',100000000),
+  ('Ai Fraud Detection','Unicorn Fintech',1500000000);
 
 create or replace function dev_insert
 (_nama varchar,_idp int,_status varchar,_fitur int,_bug int)
